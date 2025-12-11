@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>iJewel3D — Configurator (Upgraded)</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">My Jewel Configurator</div>
+      <nav class="top-actions">
+        <button id="snapshot">📸 Snapshot</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section id="viewer" class="viewer">
+        <div id="loadingOverlay" class="loading-overlay">
+          <div class="loader-box">
+            <div id="loadingText">Loading...</div>
+            <progress id="progressBar" value="0" max="100"></progress>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2 id="productName">Elegant Ring</h2>
+
+        <div class="panel-section">
+          <label>Models (drop GLB files to public/models/)</label>
+          <div id="modelsList" class="models-list">
+            <!-- dynamic -->
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <label>Metal</label>
+          <div id="metalChoices" class="choices">
+            <button data-metal="gold">Gold</button>
+            <button data-metal="rose">Rose</button>
+            <button data-metal="white">White</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <label>Stone</label>
+          <div id="stoneChoices" class="choices">
+            <button data-stone="#ffffff">Diamond</button>
+            <button data-stone="#00aaff">Blue</button>
+            <button data-stone="#ff2d55">Ruby</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <label>Camera</label>
+          <div id="cameraChoices" class="choices">
+            <button data-cam="front">Front</button>
+            <button data-cam="angle">3/4</button>
+            <button data-cam="zoom">Zoom</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <label>Environment (HDRI/JPG)</label>
+          <input id="envSelect" type="file" accept=".hdr,.exr,.jpg,.png,.jpeg"/>
+        </div>
+
+        <div class="panel-section range-row">
+          <label>Exposure</label>
+          <input id="exposure" type="range" min="0" max="4" step="0.01" value="1" />
+        </div>
+
+        <div class="panel-footer muted">Tip: Put your GLB files inside <code>public/models/</code>. Names are case-sensitive.</div>
+      </aside>
+    </main>
+
+    <footer class="footer">Starter upgraded — next: WebGI integration, product gallery, cart integration.</footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

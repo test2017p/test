@@ -1,0 +1,36 @@
+:root{
+  --bg:#0b0d10;
+  --panel:#0f1720;
+  --accent:#f6b86b;
+  --muted:#9aa6b2;
+  --card:#0f1722;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Helvetica,Arial;color:#fff;background:var(--bg)}
+.app{display:flex;flex-direction:column;height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(90deg,#081018,#0c1420);border-bottom:1px solid rgba(255,255,255,0.03)}
+.brand{font-weight:700;font-size:20px}
+.top-actions button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:6px;color:#fff;cursor:pointer}
+.main{display:flex;gap:14px;flex:1;padding:14px;align-items:stretch}
+.viewer{flex:1;border-radius:8px;overflow:hidden;background:#000;position:relative;min-height:520px;border:1px solid rgba(255,255,255,0.04)}
+.panel{width:340px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+.panel h2{margin:0 0 12px;font-size:20px}
+.panel-section{margin-bottom:14px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{background:transparent;border:1px solid rgba(255,255,255,0.07);padding:8px 10px;border-radius:6px;color:#fff;cursor:pointer}
+.choices button:hover{border-color:var(--accent)}
+.models-list{display:flex;flex-direction:column;gap:8px}
+.model-item{background:#0b1115;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:6px;cursor:pointer}
+.model-item.active{outline:2px solid var(--accent)}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row label{min-width:70px}
+.muted{color:var(--muted);font-size:13px}
+.footer{padding:8px 12px;text-align:center;color:var(--muted);font-size:13px}
+.loading-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35));backdrop-filter:blur(2px);z-index:30;pointer-events:none}
+.loader-box{background:rgba(255,255,255,0.03);padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+progress{width:260px;height:10px}
+@media (max-width:900px){
+  .panel{width:100%;order:2}
+  .main{flex-direction:column}
+  .viewer{min-height:360px}
+}
